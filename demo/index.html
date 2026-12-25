@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Study Room · Bounty Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><nav aria-label="Main">
+    <a class="brand" href="#top"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true">
+      <path d="M0 4h30v18H18v2h-6v-2H0Z" fill="#ff803e"/>
+      <path d="M3 0h7v2h4v17h-4v-2H3ZM27 0h-7v2h-4v17h4v-2h7Z" fill="#fff5e5"/>
+    </svg>Bounty</a>
+    <span class="badge">DEMO</span>
+    <a class="link" href="#courses">Courses</a>
+    <button id="lookup">Exam location ↗</button>
+  </nav></header>
+  <main id="top">
+    <section class="hero">
+      <canvas width="420" height="126" aria-hidden="true"></canvas>
+      <div><small>ENGINEERING &nbsp; / &nbsp; SAMPLE CAMPUS</small>
+        <h1>Study <em>Room</em></h1>
+        <p>Three short lessons. One quiet place to focus.</p>
+      </div>
+    </section>
+    <section class="timer" aria-label="Focus timer">
+      <div><small>FOCUS MODE</small><strong id="time" role="timer">25:00</strong></div>
+      <label>Minutes <input id="minutes" type="number" min="1" max="180" value="25" required></label>
+      <button class="primary" id="toggle">Start focus</button>
+      <button id="reset">Reset</button>
+      <span id="status" role="status"></span>
+    </section>
+    <section id="courses" aria-labelledby="title">
+      <div class="row"><h2 id="title">My courses</h2><span id="count" aria-live="polite"></span></div>
+      <div class="grid"></div>
+    </section>
+    <footer>Made by Noureldin Bounty · Offline demo with fictional records</footer>
+  </main>
+  <dialog id="lesson" aria-labelledby="subject">
+    <small id="code"></small><h2 id="subject"></h2>
+    <p id="explanation"></p><details><summary>Worked example</summary><p id="example"></p></details>
+    <div class="row"><button class="primary" id="mark">Mark studied</button><button data-close>Close</button></div>
+  </dialog>
+  <dialog id="exam" aria-labelledby="exam-title">
+    <small>SAMPLE RECORDS ONLY</small><h2 id="exam-title">Exam location</h2>
+    <form>
+      <label for="student">Try DEMO-01 or DEMO-02</label>
+      <div class="row"><input id="student" value="DEMO-01" maxlength="16" required autocomplete="off" spellcheck="false">
+        <button class="primary">Search</button></div>
+    </form>
+    <div id="result" role="status"></div>
+    <button data-close>Close</button>
+  </dialog>
+</body>
+</html>

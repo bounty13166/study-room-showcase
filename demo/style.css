@@ -1,0 +1,81 @@
+:root {
+  --ink:#fff6e8; --muted:#aebbc2; --ember:#ff803e;
+  --panel:#10191f; --line:#29363e; --bg:#090e12;
+  font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg);
+}
+* { box-sizing:border-box }
+body, h1, h2, p { margin:0 }
+header { border-bottom:1px solid var(--line) }
+nav, main { width:min(1120px,92%); margin:auto }
+nav, .row, .timer, .brand { display:flex; align-items:center; gap:16px }
+nav { min-height:74px }
+a { color:inherit; text-decoration:none }
+.brand { gap:9px; color:var(--ember); font-weight:900; font-size:22px; letter-spacing:-1px }
+.badge, small, .symbol { font:bold 12px/1.4 monospace; color:var(--ember); letter-spacing:1.3px }
+.badge, .symbol { padding:4px 8px; border-radius:6px; background:#30201a }
+.link { margin-left:auto; font-weight:600 }
+button, input {
+  font:inherit; font-size:15px; border:1px solid var(--line); border-radius:11px;
+  padding:11px 16px; background:var(--panel); color:inherit; min-height:44px;
+}
+button, summary { font-weight:700; cursor:pointer }
+button:hover { border-color:var(--ember) }
+a:hover, summary, em { color:var(--ember); font-style:normal }
+:focus-visible { outline:3px solid #ffba79; outline-offset:3px }
+.primary { color:var(--bg); background:var(--ember); border-color:transparent }
+.primary:hover { background:#ffa467 }
+.hero { position:relative; isolation:isolate; display:flex; align-items:center; min-height:clamp(300px,27vw,380px) }
+canvas {
+  width:100%; height:100%; position:absolute; inset:0; z-index:-1; image-rendering:pixelated;
+  mask-image:linear-gradient(90deg,transparent, #0002 30%, black 66%,black 97%,transparent);
+}
+h1 { font:900 clamp(66px,7vw,104px)/1.1 system-ui, sans-serif; letter-spacing:-.075em; margin:8px 0 16px }
+p, label, #count, footer { color:var(--muted) }
+.timer, dialog, .course {
+  background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:24px;
+}
+.timer { flex-wrap:wrap; border-color:#563629; background:linear-gradient(100deg,#261a16,var(--panel) 55%) }
+.timer div { margin-right:auto; display:flex; align-items:center; gap:20px }
+#time { font:bold 34px/1 monospace }
+#minutes { width:83px; margin-left:6px; padding:8px }
+input { background:var(--bg); min-width:0 }
+#status:empty { display:none }
+#status { width:100%; color:var(--ember) }
+.row { justify-content:space-between; margin:28px 0 16px }
+h2 { font-size:26px; letter-spacing:-1px }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+.course { text-align:left; display:flex; flex-direction:column; align-items:stretch; gap:18px }
+.course .row { margin:0; color:var(--muted); font:13px monospace }
+.symbol { font-size:23px; padding:8px 12px }
+.course strong { font-size:21px; line-height:1.1; letter-spacing:-.7px }
+.course span { font-weight:400; color:var(--muted); margin-top:-8px }
+.course b { margin-top:auto; color:var(--ember) }
+footer { text-align:center; margin:40px auto; font-size:13px }
+dialog { color:inherit; width:min(450px,92%); padding:28px }
+dialog::backdrop { background:#03080be6 }
+dialog h2, dialog p, details, #result { margin:14px 0 }
+details, #result article { background:var(--bg); border-radius:12px; padding:16px; margin-bottom:10px }
+details p { margin-bottom:0 }
+form .row { margin-top:8px }
+#student { flex:1 }
+@media(max-width:830px){
+  .grid { grid-template-columns:1fr }
+  .timer { gap:10px; padding:16px }
+  .timer div { width:100%; justify-content:space-between }
+  .hero { min-height:350px; align-items:flex-start; padding-top:32px }
+  canvas { top:auto; height:205px; width:100%; object-fit:cover; object-position:97% center;
+    mask-image:linear-gradient(transparent,black 44%) }
+  .hero p { max-width:300px }
+  .link { display:none }
+  #lookup { margin-left:auto }
+}
+@media(max-width:530px){
+  nav { gap:8px }
+  button { font-size:14px; padding:10px }
+  .badge { display:none }
+  .timer label { width:100%; display:flex; align-items:center; justify-content:space-between }
+  .timer button { flex:1 }
+  h1 { font-size:15vw }
+  .row { gap:8px }
+  dialog { padding:18px }
+}

@@ -2,7 +2,7 @@
 
 I built Study Room for my engineering classmates. I wanted to be able to start a lecture on my laptop, pick up on the same page on my phone, and check my exam hall on the way to campus.
 
-**[Download the demo](https://github.com/bounty13166/study-room-showcase/archive/refs/heads/main.zip)** · [Browse the frontend](demo/) · [My portfolio](https://bounty-noureldin.pages.dev/)
+**[Download the demo](https://github.com/bounty13166/study-room-showcase/archive/refs/heads/main.zip)** · [Browse the frontend](demo/) · [My portfolio](https://bountyy.tech/)
 
 ![Study Room at sunset with course cards and exam shortcuts](gallery/campus.jpg)
 
@@ -10,9 +10,9 @@ I built Study Room for my engineering classmates. I wanted to be able to start a
 
 Extract the ZIP and open **demo/index.html** in a browser. No installation or account is required.
 
-1. Set a focus timer, open a course, and try the worked example.
-2. Mark the lesson as studied to update the course counter.
-3. Open **Exam location** and search for **DEMO-01** or **DEMO-02**.
+1. Choose **Software** or **Mechatronics**. Each room has three sample lessons and its own finals schedule.
+2. Start a focus timer, open a worked example and mark the lesson as studied. Switch rooms and back to see your progress for each department.
+3. Open **Finals schedule** and compare the times with **Exam location**. Try **DEMO-01** or **DEMO-02** for Software and **DEMO-03** or **DEMO-04** for Mechatronics. You can search across both rooms.
 
 I wrote this smaller version for the showcase. It uses fictional records and keeps progress in memory until you reload the page. The screenshots show the full product with sample content.
 

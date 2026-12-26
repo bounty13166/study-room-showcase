@@ -54,7 +54,7 @@ footer { text-align:center; margin:40px auto; font-size:13px }
 dialog { color:inherit; width:min(450px,92%); padding:28px }
 dialog::backdrop { background:#03080be6 }
 dialog h2, dialog p, details, #result { margin:14px 0 }
-details, #result article { background:var(--bg); border-radius:12px; padding:16px; margin-bottom:10px }
+details, #dates article, #result article { background:var(--bg); border-radius:12px; padding:16px; margin-bottom:10px }
 details p { margin-bottom:0 }
 form .row { margin-top:8px }
 #student { flex:1 }
@@ -78,4 +78,13 @@ form .row { margin-top:8px }
   h1 { font-size:15vw }
   .row { gap:8px }
   dialog { padding:18px }
+}
+
+.rooms { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px }
+.rooms [aria-pressed=true] { background:#30201a; color:var(--ember); border-color:var(--ember) }
+#finals { margin-left:auto }
+#dates { margin:18px 0 }
+@media(max-width:530px) {
+  .rooms button { flex:1 }
+  #finals { flex-basis:100% }
 }

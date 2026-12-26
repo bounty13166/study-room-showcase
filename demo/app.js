@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-const courses = [
+const software = [
   {
     title: 'Signals & Systems', code: 'SIG 01', icon: '∿', topic: 'Adding waves',
     explanation: 'Add the two signals at each instant. If two identical waves line up, their amplitudes add and the frequency stays the same.',
@@ -19,8 +19,31 @@ const courses = [
   }
 ];
 
+const mecha = [
+  {
+    title: 'Machine Design', code: 'MEC 01', icon: '⚙', topic: 'Gear ratios',
+    explanation: 'A small driving gear turns a larger gear more slowly. The speed ratio depends on how many teeth each gear has.',
+    example: 'A 12-tooth gear at 600 rpm drives a 36-tooth gear. The larger gear turns at 600 × 12 / 36 = 200 rpm in the opposite direction.'
+  },
+  {
+    title: 'Fluid Mechanics', code: 'FLD 02', icon: '≈', topic: 'Flow through a pipe',
+    explanation: 'For steady flow of an incompressible fluid through a pipe with no leaks, cross-sectional area times average speed stays constant.',
+    example: 'Water flows at 2 m/s through a 6 cm² section. At a 3 cm² section, its average speed is 2 × 6 / 3 = 4 m/s.'
+  },
+  {
+    title: 'Electrical Power', code: 'PWR 03', icon: 'ϟ', topic: 'DC power',
+    explanation: 'For a DC load at constant voltage and current, multiply volts by amperes to find power in watts.',
+    example: 'A motor draws 2 A from a 12 V supply. Its electrical input is 24 W. At 75% efficiency, it delivers 18 W of mechanical power.'
+  }
+];
+
+const rooms = [
+  { name: 'Software', courses: software, times: ['Monday · 9 AM', 'Thursday · Noon', 'Sunday · 3 PM'], ids: ['DEMO-01', 'DEMO-02'] },
+  { name: 'Mechatronics', courses: mecha, times: ['Tuesday · 9 AM', 'Wednesday · Noon', 'Saturday · 3 PM'], ids: ['DEMO-03', 'DEMO-04'] }
+];
+let room = rooms[0];
 const studied = new Set();
-for (const course of courses) {
+function renderCourse(course) {
   const card = document.createElement('button');
   card.className = 'course';
   card.innerHTML = '<div class="row"><i class="symbol"></i><code></code></div><strong></strong><span></span><b>Open lesson →</b>';
@@ -28,6 +51,7 @@ for (const course of courses) {
   card.querySelector('code').textContent = course.code;
   card.querySelector('strong').textContent = course.title;
   card.querySelector('span').textContent = course.topic;
+  if (studied.has(course)) card.querySelector('b').textContent = '✓ Studied';
   card.onclick = () => {
     $('#code').textContent = course.code;
     $('#subject').textContent = course.topic;
@@ -47,9 +71,18 @@ for (const course of courses) {
   $('.grid').append(card);
 }
 function renderCount() {
-  $('#count').textContent = studied.size + ' / ' + courses.length + ' studied';
+  $('#count').textContent = room.courses.filter(c => studied.has(c)).length + ' / ' + room.courses.length + ' studied';
 }
-renderCount();
+const tabs = document.querySelectorAll('.rooms [aria-pressed]');
+function selectRoom(selected) {
+  room = selected;
+  tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(rooms[i] === room)));
+  $('.grid').replaceChildren();
+  room.courses.forEach(renderCourse);
+  renderCount();
+}
+tabs.forEach((tab, i) => tab.onclick = () => selectRoom(rooms[i]));
+selectRoom(room);
 for (const button of document.querySelectorAll('[data-close]')) {
   button.onclick = () => button.closest('dialog').close();
 }
@@ -104,24 +137,39 @@ reset();
 
 // Fictional data only. No student records, persistence or network access.
 const exams = new Map([
-  ['DEMO-01', [[0, 'Monday · 9 AM', 'A'], [1, 'Thursday · Noon', 'B']]],
-  ['DEMO-02', [[2, 'Sunday · 3 PM', 'C']]]
+  ['DEMO-01', [[0, 'A'], [1, 'B']]],
+  ['DEMO-02', [[2, 'C']]],
+  ['DEMO-03', [[0, 'D'], [2, 'E']]],
+  ['DEMO-04', [[1, 'F']]]
 ]);
+$('#finals').onclick = () => {
+  $('#schedule-title').textContent = room.name + ' finals';
+  $('#dates').replaceChildren();
+  room.courses.forEach((course, i) => {
+    const item = document.createElement('article');
+    item.textContent = course.title + ' · ' + room.times[i];
+    $('#dates').append(item);
+  });
+  $('#schedule').showModal();
+};
 function search() {
-  const rows = exams.get($('#student').value.trim().toUpperCase());
+  const id = $('#student').value.trim().toUpperCase();
+  const match = rooms.find(r => r.ids.includes(id));
+  const rows = exams.get(id);
   const result = $('#result');
   result.replaceChildren();
-  if (!rows) result.textContent = 'No match. Try DEMO-01 or DEMO-02.';
-  for (const [course, time, hall] of rows || []) {
+  if (!rows) result.textContent = 'No match. Try DEMO-01 through DEMO-04.';
+  for (const [course, hall] of rows || []) {
     const item = document.createElement('article');
     const heading = document.createElement('strong');
-    heading.textContent = courses[course].title;
-    item.append(heading, document.createElement('br'), time + ' · Demo Hall ' + hall);
+    heading.textContent = match.name + ' · ' + match.courses[course].title;
+    item.append(heading, document.createElement('br'), match.times[course] + ' · Demo Hall ' + hall);
     result.append(item);
   }
 }
 $('#lookup').onclick = () => {
-  $('#student').value = 'DEMO-01';
+  $('#student').value = room.ids[0];
+  $('#hint').textContent = 'Try ' + room.ids.join(' or ');
   search();
   $('#exam').showModal();
 };

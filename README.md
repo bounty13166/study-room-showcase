@@ -1,6 +1,6 @@
 # Study Room
 
-I built Study Room for my engineering classmates. I wanted to be able to start a lecture on my laptop, pick up on the same page on my phone, and check my exam hall on the way to campus.
+I built Study Room for my engineering classmates. I wanted to start a lecture on my laptop, pick up on the same page on my phone, and check my exam hall on the way to campus.
 
 **[Download the demo](https://github.com/bounty13166/study-room-showcase/archive/refs/heads/main.zip)** · [Browse the frontend](demo/) · [My portfolio](https://bountyy.tech/)
 
@@ -22,12 +22,20 @@ The reader puts PDFs and PowerPoint slides beside explanations and worked exampl
 
 ![A sample lesson comparing two signals, with a graph, explanation and focus timer](gallery/reader.jpg)
 
+## Two departments, two schedules
+
+Software and Mechatronics each have their own course library and finals schedule. Switch rooms to see the six Mechatronics courses, from Electrical Power Engineering to Machine Elements Design.
+
+![Mechatronics Study Room with six course cards and shortcuts for finals and exam halls](gallery/mechatronics.jpg)
+
 ## Finding an exam hall
+
+Open **Exam location** to check your hall or look up a friend’s assignment. In this example, the student has Electrical Power Engineering in A 101 and Fluid Mechanics in C 102. The times come from the Mechatronics schedule shown alongside the results.
 
 I built a background service that checks for updated exam lists every five minutes. It validates the student counts on each page before replacing the previous results. When a list leaves out the time, Study Room checks the course code and date against the finals schedule.
 
 <p align="center">
-  <img src="gallery/mobile.jpg" width="42%" alt="Study Room on a phone">
+  <img src="gallery/finals.jpg" width="42%" alt="Sample Mechatronics finals schedule on a phone">
   &nbsp;&nbsp;
   <img src="gallery/exams.jpg" width="42%" alt="Exam halls and times for a fictional student">
 </p>
@@ -45,7 +53,8 @@ I designed a pixel-art desktop with three short games, a shared leaderboard, and
 ```mermaid
 flowchart TD
   A[Phone or laptop] --> B[Study Room]
-  B --> C[Lecture reader and focus timer]
+  B --> L[Software or Mechatronics]
+  L --> C[Lecture reader and focus timer]
   B --> D[Exam lookup]
   B --> E[Bounty OS]
   C <--> F[Saved progress]
@@ -53,7 +62,8 @@ flowchart TD
   H[Published exam lists] --> I[Scheduled validation]
   I --> J[Verified exam index]
   J --> D
-  K[Finals schedule] --> D
+  L --> K[Department finals schedule]
+  K --> D
 ```
 
 ## Inside the demo
@@ -66,4 +76,4 @@ The production source, course files, student records and access links stay priva
 
 © 2026 Noureldin Bounty. All rights reserved. See the [copyright notice](NOTICE.md).
 
-[More work by Noureldin Bounty](https://bounty-noureldin.pages.dev/)
+[More work by Noureldin Bounty](https://bountyy.tech/)
